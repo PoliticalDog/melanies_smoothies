@@ -1,6 +1,13 @@
-# Text and CSV files
+# Data and text files
 *.txt
 *.csv
+
+# Required dependencies
+!requirements.txt
+
+# Credentials and secrets
+.streamlit/secrets.toml
+.env
 
 # Python cache
 __pycache__/
@@ -9,12 +16,3 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
-
-# Credentials and secrets
-.env
-.streamlit/secrets.toml
-.snowflake/
-
-# IDE configurations
-.vscode/
-.idea/
