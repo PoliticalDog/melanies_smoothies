@@ -1,5 +1,6 @@
 # Import python packages
 import streamlit as st
+import requests
 
 # Application title
 st.title(":cup_with_straw: Customize Your Smoothie! :cup_with_straw:")
@@ -53,3 +54,14 @@ if ingredients_list:
             'Your Smoothie is ordered, ' + name_on_order + '!',
             icon="✅"
         )
+
+# Display SmoothieFroot nutrition information
+
+smoothiefroot_response = requests.get(
+    "https://my.smoothiefroot.com/api/fruit/watermelon"
+)
+
+sf_df = st.dataframe(
+    data=smoothiefroot_response.json(),
+    use_container_width=True
+)
