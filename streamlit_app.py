@@ -36,6 +36,17 @@ if ingredients_list:
     for fruit_chosen in ingredients_list:
         ingredients_string += fruit_chosen + ' '
 
+        # Retrieve nutrition information
+        smoothiefroot_response = requests.get(
+            "https://my.smoothiefroot.com/api/fruit/watermelon"
+        )
+
+        sf_df = st.dataframe(
+            data=smoothiefroot_response.json(),
+            use_container_width=True
+        )
+
+    # Prepare SQL statement
     my_insert_stmt = """
         INSERT INTO SMOOTHIES.PUBLIC.ORDERS
         (INGREDIENTS, NAME_ON_ORDER)
@@ -54,14 +65,3 @@ if ingredients_list:
             'Your Smoothie is ordered, ' + name_on_order + '!',
             icon="✅"
         )
-
-# Display SmoothieFroot nutrition information
-
-smoothiefroot_response = requests.get(
-    "https://my.smoothiefroot.com/api/fruit/watermelon"
-)
-
-sf_df = st.dataframe(
-    data=smoothiefroot_response.json(),
-    use_container_width=True
-)
