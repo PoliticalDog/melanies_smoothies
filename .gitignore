@@ -1,0 +1,20 @@
+# Text and CSV files
+*.txt
+*.csv
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Credentials and secrets
+.env
+.streamlit/secrets.toml
+.snowflake/
+
+# IDE configurations
+.vscode/
+.idea/
